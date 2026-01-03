@@ -55,7 +55,7 @@ node seed.js
 npm start
 ```
 
-The backend will run on `http://localhost:5000`
+The backend will run on `http://localhost:5001`
 
 ### Frontend Setup
 
@@ -110,6 +110,7 @@ After running the seed script, you can use these credentials:
 ## API Endpoints
 
 ### Authentication
+- `POST /api/auth/signup` - Sign up (Employee Registration)
 - `POST /api/auth/signin` - Sign in with email and password
 
 ### Employee

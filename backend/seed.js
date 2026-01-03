@@ -22,7 +22,8 @@ const seedUsers = async () => {
       name: 'Admin User',
       department: 'HR',
       position: 'HR Manager',
-      phone: '1234567890'
+      phone: '1234567890',
+      employeeId: 'ADMIN001'
     });
 
     // Create employee user
@@ -33,15 +34,30 @@ const seedUsers = async () => {
       name: 'John Doe',
       department: 'Engineering',
       position: 'Software Developer',
-      phone: '9876543210'
+      phone: '9876543210',
+      employeeId: 'EMP00001'
+    });
+
+    // Create demo user
+    const demo = new User({
+      email: 'demo@dayflow.com',
+      password: 'demo123',
+      role: 'employee',
+      name: 'Demo User',
+      department: 'Sales',
+      position: 'Sales Representative',
+      phone: '5555555555',
+      employeeId: 'EMP00002'
     });
 
     await admin.save();
     await employee.save();
+    await demo.save();
 
     console.log('Seed data created successfully!');
     console.log('Admin: admin@dayflow.com / admin123');
     console.log('Employee: employee@dayflow.com / emp123');
+    console.log('Demo: demo@dayflow.com / demo123');
     
     process.exit(0);
   } catch (error) {
@@ -51,4 +67,3 @@ const seedUsers = async () => {
 };
 
 seedUsers();
-

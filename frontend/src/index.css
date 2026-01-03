@@ -18,3 +18,22 @@ body {
   min-height: 100vh;
 }
 
+/* UI CHANGE: Page fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SAFE STYLING ONLY: Apply fade-in to main containers */
+.dashboard,
+.signin-container,
+.signup-container {
+  animation: fadeIn 0.4s ease-out;
+}
+

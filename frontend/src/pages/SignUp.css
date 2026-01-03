@@ -1,3 +1,15 @@
+/* UI CHANGE: Fade-in animation for error messages */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .signup-container {
   display: flex;
   justify-content: center;
@@ -7,13 +19,15 @@
   padding: 20px;
 }
 
+/* UI CHANGE: Enhanced card with better shadows and rounded corners */
 .signup-card {
   background: white;
   padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   width: 100%;
   max-width: 600px;
+  transition: box-shadow 0.3s ease;
 }
 
 .signup-card h1 {
@@ -47,50 +61,93 @@
   font-weight: 500;
 }
 
+/* UI CHANGE: Enhanced input styling with better focus states */
 .form-group input {
   width: 100%;
   padding: 12px;
   border: 1px solid #ddd;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
-  transition: border-color 0.3s;
+  transition: all 0.3s ease;
+  background: #fff;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
+.form-group input:hover {
+  border-color: #bbb;
+}
+
+/* UI CHANGE: Select dropdown styling */
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group select:hover {
+  border-color: #bbb;
+}
+
+/* UI CHANGE: Enhanced button with better hover effects and transitions */
 .submit-btn {
   width: 100%;
   padding: 12px;
   background: #667eea;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
   margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
 .submit-btn:hover:not(:disabled) {
   background: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .submit-btn:disabled {
   background: #ccc;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
+/* UI CHANGE: Enhanced error message styling */
 .error-message {
   background: #fee;
   color: #c33;
-  padding: 10px;
-  border-radius: 5px;
+  padding: 12px;
+  border-radius: 6px;
   margin-bottom: 15px;
   text-align: center;
+  border: 1px solid #fcc;
+  animation: fadeIn 0.3s ease-out;
 }
 
 .signup-footer {
@@ -99,14 +156,18 @@
   color: #666;
 }
 
+/* UI CHANGE: Enhanced link styling with cursor pointer */
 .signup-footer a {
   color: #667eea;
   text-decoration: none;
   font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .signup-footer a:hover {
   text-decoration: underline;
+  color: #5568d3;
 }
 
 @media (max-width: 768px) {

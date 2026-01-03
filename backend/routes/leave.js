@@ -13,10 +13,21 @@ router.post('/apply', async (req, res) => {
       return res.status(400).json({ message: 'All fields are required' });
     }
 
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      return res.status(400).json({ message: 'Invalid date format' });
+    }
+
+    if (end < start) {
+      return res.status(400).json({ message: 'End date must be after start date' });
+    }
+
     const leave = new Leave({
       userId,
-      startDate: new Date(startDate),
-      endDate: new Date(endDate),
+      startDate: start,
+      endDate: end,
       reason,
       status: 'pending'
     });

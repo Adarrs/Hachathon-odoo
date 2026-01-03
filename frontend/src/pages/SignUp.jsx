@@ -10,6 +10,8 @@ function SignUp({ onSignIn }) {
     password: '',
     confirmPassword: '',
     name: '',
+    role: 'employee',
+    employeeId: '',
     department: '',
     position: '',
     phone: ''
@@ -39,6 +41,12 @@ function SignUp({ onSignIn }) {
       return;
     }
 
+    // Validate Employee ID (must be exactly 8 characters for employees)
+    if (formData.role === 'employee' && (!formData.employeeId || formData.employeeId.length !== 8)) {
+      setError('Employee ID must be exactly 8 characters');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -46,6 +54,8 @@ function SignUp({ onSignIn }) {
         email: formData.email,
         password: formData.password,
         name: formData.name,
+        role: formData.role,
+        employeeId: formData.employeeId,
         department: formData.department,
         position: formData.position,
         phone: formData.phone
@@ -54,7 +64,12 @@ function SignUp({ onSignIn }) {
       if (response.data.user) {
         // Auto sign in after registration
         onSignIn(response.data.user);
-        navigate('/employee');
+        // Navigate based on role
+        if (response.data.user.role === 'admin') {
+          navigate('/admin');
+        } else {
+          navigate('/employee');
+        }
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
@@ -67,8 +82,29 @@ function SignUp({ onSignIn }) {
     <div className="signup-container">
       <div className="signup-card">
         <h1>Dayflow HRMS</h1>
-        <h2>Employee Registration</h2>
+        <h2>Registration</h2>
         <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="role">Role *</label>
+            <select
+              id="role"
+              name="role"
+              value={formData.role}
+              onChange={handleChange}
+              required
+              style={{
+                width: '100%',
+                padding: '12px',
+                border: '1px solid #ddd',
+                borderRadius: '6px',
+                fontSize: '16px',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="employee">Employee</option>
+              <option value="admin">HR / Admin</option>
+            </select>
+          </div>
           <div className="form-group">
             <label htmlFor="name">Full Name *</label>
             <input
@@ -93,6 +129,30 @@ function SignUp({ onSignIn }) {
               placeholder="Enter your email"
             />
           </div>
+          {formData.role === 'employee' && (
+            <div className="form-group">
+              <label htmlFor="employeeId">Employee ID *</label>
+              <input
+                type="text"
+                id="employeeId"
+                name="employeeId"
+                value={formData.employeeId}
+                onChange={(e) => {
+                  const value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                  if (value.length <= 8) {
+                    setFormData({ ...formData, employeeId: value });
+                  }
+                }}
+                required={formData.role === 'employee'}
+                placeholder="Enter 8-character Employee ID"
+                maxLength="8"
+                minLength="8"
+              />
+              <small style={{ color: '#666', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+                Must be exactly 8 characters (letters and numbers only)
+              </small>
+            </div>
+          )}
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="password">Password *</label>

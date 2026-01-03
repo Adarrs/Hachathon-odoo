@@ -1,3 +1,15 @@
+/* UI CHANGE: Fade-in animation for error messages */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .signin-container {
   display: flex;
   justify-content: center;
@@ -6,13 +18,15 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
+/* UI CHANGE: Enhanced card with better shadows and rounded corners */
 .signin-card {
   background: white;
   padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   width: 100%;
   max-width: 400px;
+  transition: box-shadow 0.3s ease;
 }
 
 .signin-card h1 {
@@ -40,49 +54,69 @@
   font-weight: 500;
 }
 
+/* UI CHANGE: Enhanced input styling with better focus states */
 .form-group input {
   width: 100%;
   padding: 12px;
   border: 1px solid #ddd;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
-  transition: border-color 0.3s;
+  transition: all 0.3s ease;
+  background: #fff;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
+.form-group input:hover {
+  border-color: #bbb;
+}
+
+/* UI CHANGE: Enhanced button with better hover effects and transitions */
 .submit-btn {
   width: 100%;
   padding: 12px;
   background: #667eea;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
 .submit-btn:hover:not(:disabled) {
   background: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .submit-btn:disabled {
   background: #ccc;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
+/* UI CHANGE: Enhanced error message styling */
 .error-message {
   background: #fee;
   color: #c33;
-  padding: 10px;
-  border-radius: 5px;
+  padding: 12px;
+  border-radius: 6px;
   margin-bottom: 15px;
   text-align: center;
+  border: 1px solid #fcc;
+  animation: fadeIn 0.3s ease-out;
 }
 
 .signin-footer {
@@ -91,26 +125,62 @@
   color: #666;
 }
 
+/* UI CHANGE: Enhanced link styling with cursor pointer */
 .signin-footer a {
   color: #667eea;
   text-decoration: none;
   font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .signin-footer a:hover {
   text-decoration: underline;
+  color: #5568d3;
 }
 
+/* UI CHANGE: Enhanced demo credentials card */
 .demo-credentials {
   margin-top: 20px;
   padding: 15px;
-  background: #f5f5f5;
-  border-radius: 5px;
+  background: #f8f9fa;
+  border-radius: 8px;
   font-size: 12px;
   color: #666;
+  border: 1px solid #e9ecef;
 }
 
 .demo-credentials p {
   margin: 5px 0;
+}
+
+/* UI CHANGE: Link button styling */
+.link-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.link-btn:hover {
+  color: #5568d3;
+  text-decoration: underline;
+}
+
+/* UI CHANGE: Success message styling */
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+  border: 1px solid #c3e6cb;
+  animation: fadeIn 0.3s ease-out;
 }
 

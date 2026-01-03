@@ -1,3 +1,15 @@
+/* UI CHANGE: Fade-in animation for messages */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .dashboard {
   min-height: 100vh;
   background-color: #f5f5f5;
@@ -24,37 +36,44 @@
   gap: 20px;
 }
 
+/* UI CHANGE: Enhanced signout button with better hover effects */
 .signout-btn {
   background: rgba(255, 255, 255, 0.2);
   color: white;
   border: 1px solid rgba(255, 255, 255, 0.3);
   padding: 8px 16px;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
+  font-weight: 500;
 }
 
 .signout-btn:hover {
   background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* UI CHANGE: Centered content with max-width container */
 .dashboard-content {
   display: flex;
   max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
+  gap: 20px;
 }
 
+/* UI CHANGE: Enhanced nav card with better shadows */
 .dashboard-nav {
   width: 200px;
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 20px;
-  margin-right: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   height: fit-content;
 }
 
+/* UI CHANGE: Enhanced nav buttons with cursor pointer */
 .dashboard-nav button {
   display: block;
   width: 100%;
@@ -64,10 +83,10 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 6px;
   color: #666;
   font-size: 16px;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .dashboard-nav button:hover {
@@ -80,12 +99,13 @@
   color: white;
 }
 
+/* UI CHANGE: Enhanced main content area with better shadows */
 .dashboard-main {
   flex: 1;
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 30px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .tab-content h2 {
@@ -93,11 +113,15 @@
   color: #333;
 }
 
+/* UI CHANGE: Enhanced message styling with animations */
 .message {
-  padding: 12px;
-  border-radius: 5px;
+  padding: 14px 16px;
+  border-radius: 8px;
   margin-bottom: 20px;
   text-align: center;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .message.success {
@@ -130,21 +154,29 @@
   font-weight: 500;
 }
 
+/* UI CHANGE: Enhanced form inputs with better focus states */
 .form-group input,
 .form-group textarea {
   width: 100%;
   padding: 12px;
   border: 1px solid #ddd;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
   font-family: inherit;
-  transition: border-color 0.3s;
+  transition: all 0.3s ease;
+  background: #fff;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
   border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: #bbb;
 }
 
 .form-group input:disabled {
@@ -152,50 +184,70 @@
   cursor: not-allowed;
 }
 
+/* UI CHANGE: Enhanced submit button with better hover effects */
 .submit-btn {
   background: #667eea;
   color: white;
   border: none;
   padding: 12px 24px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
 .submit-btn:hover:not(:disabled) {
   background: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .submit-btn:disabled {
   background: #ccc;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 .attendance-actions {
   margin-bottom: 30px;
 }
 
+/* UI CHANGE: Enhanced mark present button */
 .mark-present-btn {
   background: #4caf50;
   color: white;
   border: none;
   padding: 12px 24px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
 }
 
 .mark-present-btn:hover:not(:disabled) {
   background: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.mark-present-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .mark-present-btn:disabled {
   background: #ccc;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 .attendance-list,
@@ -209,36 +261,60 @@
   color: #333;
 }
 
+/* UI CHANGE: Enhanced table styling */
 table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 15px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 table thead {
-  background: #f5f5f5;
+  background: #f8f9fa;
 }
 
 table th,
 table td {
-  padding: 12px;
+  padding: 14px 12px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #e9ecef;
 }
 
 table th {
   font-weight: 600;
-  color: #555;
+  color: #495057;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
+table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+table tbody tr:hover {
+  background-color: #f8f9fa;
+  cursor: pointer;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* UI CHANGE: Enhanced status badge with better styling */
 .status-badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 12px;
+  padding: 6px 14px;
+  border-radius: 16px;
   color: white;
   font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .status-badge.present {
@@ -269,45 +345,612 @@ table th {
   gap: 10px;
 }
 
+/* UI CHANGE: Enhanced action buttons with better hover effects */
 .approve-btn {
   background: #4caf50;
   color: white;
   border: none;
-  padding: 6px 12px;
-  border-radius: 5px;
+  padding: 8px 16px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  transition: background 0.3s;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
 }
 
 .approve-btn:hover:not(:disabled) {
   background: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(76, 175, 80, 0.4);
+}
+
+.approve-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .reject-btn {
   background: #f44336;
   color: white;
   border: none;
-  padding: 6px 12px;
-  border-radius: 5px;
+  padding: 8px 16px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  transition: background 0.3s;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(244, 67, 54, 0.3);
 }
 
 .reject-btn:hover:not(:disabled) {
   background: #da190b;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(244, 67, 54, 0.4);
+}
+
+.reject-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .approve-btn:disabled,
 .reject-btn:disabled {
   background: #ccc;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 .reviewed-info {
   font-size: 12px;
   color: #666;
+}
+
+/* UI CHANGE: Enhanced empty state styling */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  color: #495057;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.empty-state p {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+/* UI CHANGE: Card-based layout for leave items */
+.leave-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.leave-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+.attendance-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.attendance-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transform: translateX(4px);
+  cursor: pointer;
+}
+
+/* UI CHANGE: Employee cards grid */
+.employees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.employee-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+  cursor: pointer;
+}
+
+.employee-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.employee-card h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.employee-card p {
+  margin: 8px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* UI CHANGE: Employee details modal */
+.employee-details-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.employee-details-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.close-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #da190b;
+  transform: rotate(90deg);
+}
+
+.employee-info-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f5f5f5;
+}
+
+.employee-info-section:last-child {
+  border-bottom: none;
+}
+
+.employee-info-section h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.info-grid div {
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  color: #495057;
+}
+
+/* UI CHANGE: Leave balance cards */
+.leave-balance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.balance-card:nth-child(2) {
+  background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+}
+
+.balance-card:nth-child(3) {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.balance-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.balance-value {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.view-details-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+  background: #5568d3;
+  transform: translateY(-1px);
+}
+
+/* UI CHANGE: Notifications styling */
+.notifications-container {
+  margin-bottom: 20px;
+}
+
+.notification {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.3s ease-out;
+  border-left: 4px solid;
+}
+
+.notification-success {
+  background: #d4edda;
+  border-left-color: #4caf50;
+  color: #155724;
+}
+
+.notification-error {
+  background: #f8d7da;
+  border-left-color: #f44336;
+  color: #721c24;
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification-icon {
+  font-size: 24px;
+  font-weight: bold;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.notification-success .notification-icon {
+  color: #4caf50;
+}
+
+.notification-error .notification-icon {
+  color: #f44336;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  opacity: 1;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* UI CHANGE: Profile sections with clear spacing */
+.profile-tab {
+  max-width: 1000px;
+}
+
+.profile-section {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e9ecef;
+}
+
+.section-title {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+  font-weight: 600;
+}
+
+/* Profile Picture Section */
+.profile-picture-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-picture-wrapper {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.profile-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-picture-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 48px;
+}
+
+.profile-picture-placeholder p {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.upload-btn {
+  background: #667eea;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 14px;
+}
+
+.upload-btn:hover {
+  background: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Salary Summary */
+.salary-summary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  color: white;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+}
+
+.net-salary {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Documents Section */
+.documents-list {
+  margin-top: 30px;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.document-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.document-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.document-icon {
+  font-size: 32px;
+  text-align: center;
+}
+
+.document-info {
+  flex: 1;
+}
+
+.document-info strong {
+  display: block;
+  color: #333;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.document-info p {
+  color: #666;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.document-info small {
+  color: #999;
+  font-size: 12px;
+}
+
+.document-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.view-doc-btn {
+  flex: 1;
+  background: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.view-doc-btn:hover {
+  background: #45a049;
+  transform: translateY(-1px);
+}
+
+.delete-doc-btn {
+  flex: 1;
+  background: #f44336;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.delete-doc-btn:hover {
+  background: #da190b;
+  transform: translateY(-1px);
+}
+
+/* UI CHANGE: Payroll table styling */
+.payroll-table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.payroll-table-container table {
+  min-width: 1000px;
+}
+
+.payroll-table-container table th {
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+  padding: 14px 12px;
+  text-align: left;
+}
+
+.payroll-table-container table td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.payroll-table-container table tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.payroll-table-container table tbody tr:hover {
+  background: #e9ecef;
 }
 
 @media (max-width: 768px) {
@@ -317,11 +960,31 @@ table th {
 
   .dashboard-nav {
     width: 100%;
-    margin-bottom: 20px;
   }
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .employees-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leave-balance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-details-content {
+    padding: 20px;
+    max-height: 95vh;
+  }
+
+  .notification-content {
+    flex-wrap: wrap;
   }
 }
 

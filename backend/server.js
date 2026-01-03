@@ -10,7 +10,7 @@ import leaveRoutes from './routes/leave.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = 5001;
 
 // Middleware
 app.use(cors());
@@ -29,12 +29,17 @@ mongoose.connect(MONGODB_URI)
   .then(() => {
     console.log('Connected to MongoDB');
     console.log(`Database: ${MONGODB_URI}`);
-    app.listen(PORT, () => {
+    const server = app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
+    });
+    server.on('error', (error) => {
+      if (error.code === 'EADDRINUSE') {
+        console.error(`Error: Port ${PORT} is already in use. Run 'npx kill-port ${PORT}' to fix it.`);
+        process.exit(1);
+      }
     });
   })
   .catch((error) => {
     console.error('MongoDB connection error:', error);
     process.exit(1);
   });
-
