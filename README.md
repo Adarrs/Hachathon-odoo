@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dayflow - Human Resource Management System (HRMS)
 
 A hackathon MVP for an HRMS system built with React (Vite) and Node.js + Express + MongoDB.
@@ -140,3 +141,6 @@ This is a hackathon MVP with simplified security:
 
 MIT
 
+=======
+# Hachathon-odoo
+>>>>>>> 0a671b2b3cd91fc89bcfce4a1b74bb0ca6f2ce59
